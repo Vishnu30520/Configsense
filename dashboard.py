@@ -30,6 +30,14 @@ SEV_COLOR = {"High": "#d62728", "Medium": "#ff9f1c", "Low": "#f2c94c", "Info": "
 
 st.set_page_config(page_title="ConfigSense Dashboard", layout="wide")
 
+# On Streamlit Cloud there is no terminal, so keys come from the app's Secrets settings.
+for _k in ("DASH_ADMIN_PASSWORD", "GROQ_API_KEY"):
+    try:
+        if _k in st.secrets and not os.environ.get(_k):
+            os.environ[_k] = str(st.secrets[_k]).strip()
+    except Exception:
+        pass
+
 
 # ---------- helpers ----------
 def load_json(path):
