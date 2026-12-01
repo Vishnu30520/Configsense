@@ -1,0 +1,32 @@
+{
+  "baseline": false,
+  "new": [],
+  "resolved": [],
+  "unchanged": [
+    "BF-PARSE-clab-lab1-r1",
+    "BF-PARSE-clab-lab1-r2",
+    "BF-UNUSED-SIM-SW1-OUTSIDE-IN",
+    "BF-UNUSED-SIM-SW2-OUTSIDE-IN",
+    "R001-SIM-SW1",
+    "R002-SIM-SW1",
+    "R003-SIM-SW1",
+    "R003-clab-lab1-r1",
+    "R003-clab-lab1-r2",
+    "R004-SIM-SW1",
+    "R004-clab-lab1-r1",
+    "R004-clab-lab1-r2",
+    "R005-clab-lab1-r1",
+    "R005-clab-lab1-r2",
+    "R006-SIM-SW1",
+    "R006-SIM-SW2",
+    "R007-SIM-SW1",
+    "R007-SIM-SW2",
+    "R007-clab-lab1-r1",
+    "R007-clab-lab1-r2",
+    "VLAN-clab-lab1-sw1-clab-lab1-sw2"
+  ],
+  "alerts": [],
+  "time": "2026-11-30T23:26:16",
+  "emailed": false,
+  "alert_details": []
+}

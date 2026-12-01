@@ -1,0 +1,345 @@
+[
+  {
+    "finding_id": "R001-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "Insecure management protocol (Telnet) enabled",
+    "severity": "High",
+    "evidence": "transport input telnet ssh",
+    "explanation": "Telnet sends credentials and session data in plaintext, exposing them to anyone who can observe the network traffic.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "line vty 0 4",
+      "transport input ssh",
+      "no transport input telnet",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R002-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "Overly permissive access rule (any-any)",
+    "severity": "High",
+    "evidence": "permit ip any any",
+    "explanation": "This rule allows all traffic regardless of source or destination, defeating the purpose of having a filter in place.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "identify the access-list containing this rule (show access-lists)",
+      "replace 'any any' with the specific required source and destination",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R003-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "No logging destination configured",
+    "severity": "Medium",
+    "evidence": "Searched for: logging host, logging server -- none found in configuration",
+    "explanation": "Without a configured logging destination, security and operational events are not being centrally captured, making incident investigation difficult.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "logging host <your-syslog-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R004-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "No NTP source configured",
+    "severity": "Medium",
+    "evidence": "Searched for: ntp server -- none found in configuration",
+    "explanation": "Without NTP, device clocks can drift, causing log timestamps to be unreliable and making correlation across devices difficult during an investigation.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "ntp server <your-ntp-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R006-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "Weak or default SNMP community string",
+    "severity": "High",
+    "evidence": "snmp-server community public RO; snmp-server community private RW",
+    "explanation": "'public' and 'private' are the industry-default SNMP community strings and are the first values any attacker or scanner will try. Using them is equivalent to leaving SNMP unauthenticated.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "no snmp-server community public",
+      "no snmp-server community private",
+      "snmp-server community <a-long-random-string> RO",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R007-SIM-SW1",
+    "source": "rule_engine",
+    "device": "SIM-SW1",
+    "issue": "No centralized authentication (AAA) configured",
+    "severity": "Medium",
+    "evidence": "Searched for: aaa new-model -- none found in configuration",
+    "explanation": "Without AAA, authentication relies solely on local accounts configured per-device, making centralized access control, auditing, and account revocation difficult across many devices.",
+    "fix_steps": [
+      "ssh into SIM-SW1",
+      "configure terminal",
+      "aaa new-model",
+      "configure a RADIUS or TACACS+ server and associated aaa authentication login method",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R006-SIM-SW2",
+    "source": "rule_engine",
+    "device": "SIM-SW2",
+    "issue": "Weak or default SNMP community string",
+    "severity": "High",
+    "evidence": "snmp-server community public RO",
+    "explanation": "'public' and 'private' are the industry-default SNMP community strings and are the first values any attacker or scanner will try. Using them is equivalent to leaving SNMP unauthenticated.",
+    "fix_steps": [
+      "ssh into SIM-SW2",
+      "configure terminal",
+      "no snmp-server community public",
+      "no snmp-server community private",
+      "snmp-server community <a-long-random-string> RO",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R007-SIM-SW2",
+    "source": "rule_engine",
+    "device": "SIM-SW2",
+    "issue": "No centralized authentication (AAA) configured",
+    "severity": "Medium",
+    "evidence": "Searched for: aaa new-model -- none found in configuration",
+    "explanation": "Without AAA, authentication relies solely on local accounts configured per-device, making centralized access control, auditing, and account revocation difficult across many devices.",
+    "fix_steps": [
+      "ssh into SIM-SW2",
+      "configure terminal",
+      "aaa new-model",
+      "configure a RADIUS or TACACS+ server and associated aaa authentication login method",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R003-clab-lab1-r2",
+    "source": "rule_engine",
+    "device": "clab-lab1-r2",
+    "issue": "No logging destination configured",
+    "severity": "Medium",
+    "evidence": "Searched for: logging host, logging server -- none found in configuration",
+    "explanation": "Without a configured logging destination, security and operational events are not being centrally captured, making incident investigation difficult.",
+    "fix_steps": [
+      "ssh into clab-lab1-r2",
+      "configure terminal",
+      "logging host <your-syslog-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R004-clab-lab1-r2",
+    "source": "rule_engine",
+    "device": "clab-lab1-r2",
+    "issue": "No NTP source configured",
+    "severity": "Medium",
+    "evidence": "Searched for: ntp server -- none found in configuration",
+    "explanation": "Without NTP, device clocks can drift, causing log timestamps to be unreliable and making correlation across devices difficult during an investigation.",
+    "fix_steps": [
+      "ssh into clab-lab1-r2",
+      "configure terminal",
+      "ntp server <your-ntp-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R005-clab-lab1-r2",
+    "source": "rule_engine",
+    "device": "clab-lab1-r2",
+    "issue": "Default hostname not changed",
+    "severity": "Low",
+    "evidence": "hostname r2",
+    "explanation": "A default or generic hostname makes it harder to identify devices during an audit or incident response, especially at scale.",
+    "fix_steps": [
+      "ssh into clab-lab1-r2",
+      "configure terminal",
+      "hostname <meaningful-device-name>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R007-clab-lab1-r2",
+    "source": "rule_engine",
+    "device": "clab-lab1-r2",
+    "issue": "No centralized authentication (AAA) configured",
+    "severity": "Medium",
+    "evidence": "Searched for: aaa new-model -- none found in configuration",
+    "explanation": "Without AAA, authentication relies solely on local accounts configured per-device, making centralized access control, auditing, and account revocation difficult across many devices.",
+    "fix_steps": [
+      "ssh into clab-lab1-r2",
+      "configure terminal",
+      "aaa new-model",
+      "configure a RADIUS or TACACS+ server and associated aaa authentication login method",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R003-clab-lab1-r1",
+    "source": "rule_engine",
+    "device": "clab-lab1-r1",
+    "issue": "No logging destination configured",
+    "severity": "Medium",
+    "evidence": "Searched for: logging host, logging server -- none found in configuration",
+    "explanation": "Without a configured logging destination, security and operational events are not being centrally captured, making incident investigation difficult.",
+    "fix_steps": [
+      "ssh into clab-lab1-r1",
+      "configure terminal",
+      "logging host <your-syslog-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R004-clab-lab1-r1",
+    "source": "rule_engine",
+    "device": "clab-lab1-r1",
+    "issue": "No NTP source configured",
+    "severity": "Medium",
+    "evidence": "Searched for: ntp server -- none found in configuration",
+    "explanation": "Without NTP, device clocks can drift, causing log timestamps to be unreliable and making correlation across devices difficult during an investigation.",
+    "fix_steps": [
+      "ssh into clab-lab1-r1",
+      "configure terminal",
+      "ntp server <your-ntp-server-ip>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R005-clab-lab1-r1",
+    "source": "rule_engine",
+    "device": "clab-lab1-r1",
+    "issue": "Default hostname not changed",
+    "severity": "Low",
+    "evidence": "hostname r1",
+    "explanation": "A default or generic hostname makes it harder to identify devices during an audit or incident response, especially at scale.",
+    "fix_steps": [
+      "ssh into clab-lab1-r1",
+      "configure terminal",
+      "hostname <meaningful-device-name>",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "R007-clab-lab1-r1",
+    "source": "rule_engine",
+    "device": "clab-lab1-r1",
+    "issue": "No centralized authentication (AAA) configured",
+    "severity": "Medium",
+    "evidence": "Searched for: aaa new-model -- none found in configuration",
+    "explanation": "Without AAA, authentication relies solely on local accounts configured per-device, making centralized access control, auditing, and account revocation difficult across many devices.",
+    "fix_steps": [
+      "ssh into clab-lab1-r1",
+      "configure terminal",
+      "aaa new-model",
+      "configure a RADIUS or TACACS+ server and associated aaa authentication login method",
+      "write memory"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "VLAN-clab-lab1-sw1-clab-lab1-sw2",
+    "source": "switch_checks",
+    "device": "clab-lab1-sw1 <-> clab-lab1-sw2",
+    "issue": "VLAN mismatch across trunk link",
+    "severity": "Medium",
+    "evidence": "clab-lab1-sw1 trunk VLANs: [1, 10, 20] vs clab-lab1-sw2 trunk VLANs: [1, 10]",
+    "explanation": "clab-lab1-sw2 is missing VLAN(s) [20] that clab-lab1-sw1 trunks on this link. A mismatched trunk can silently drop or misroute traffic for the missing VLAN.",
+    "fix_steps": [
+      "Run 'docker exec <device> bridge vlan show' on both clab-lab1-sw1 and clab-lab1-sw2",
+      "Identify which VLAN ID(s) are missing on the trunk port (eth1) of the affected device",
+      "Add the missing VLAN: bridge vlan add vid <id> dev eth1",
+      "Re-run 'bridge vlan show' on both devices to confirm the trunk VLANs now match"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "BF-PARSE-clab-lab1-r1",
+    "source": "batfish",
+    "device": "clab-lab1-r1",
+    "issue": "Batfish configuration parse status is UNKNOWN",
+    "severity": "Info",
+    "evidence": "fileParseStatus: UNKNOWN",
+    "explanation": "Batfish could not fully parse this configuration file, most likely because its syntax does not fully match what Batfish's parser expects for this vendor/format. This is a coverage/confidence limitation, not a confirmed security finding.",
+    "fix_steps": [
+      "Review Batfish parse warnings: bf.q.parseWarning().answer().frame()",
+      "Identify the specific configuration lines that failed to parse",
+      "If full Batfish coverage is required, add vendor-specific parsing hints or use a fully-supported config format"
+    ],
+    "confidence": "Review required"
+  },
+  {
+    "finding_id": "BF-PARSE-clab-lab1-r2",
+    "source": "batfish",
+    "device": "clab-lab1-r2",
+    "issue": "Batfish configuration parse status is UNKNOWN",
+    "severity": "Info",
+    "evidence": "fileParseStatus: UNKNOWN",
+    "explanation": "Batfish could not fully parse this configuration file, most likely because its syntax does not fully match what Batfish's parser expects for this vendor/format. This is a coverage/confidence limitation, not a confirmed security finding.",
+    "fix_steps": [
+      "Review Batfish parse warnings: bf.q.parseWarning().answer().frame()",
+      "Identify the specific configuration lines that failed to parse",
+      "If full Batfish coverage is required, add vendor-specific parsing hints or use a fully-supported config format"
+    ],
+    "confidence": "Review required"
+  },
+  {
+    "finding_id": "BF-UNUSED-SIM-SW1-OUTSIDE-IN",
+    "source": "batfish",
+    "device": "SIM-SW1",
+    "issue": "Unused configuration structure: extended ipv4 access-list 'OUTSIDE-IN'",
+    "severity": "Low",
+    "evidence": "Structure_Type=extended ipv4 access-list, Structure_Name=OUTSIDE-IN, configs/SIM-SW1.cfg:[32, 33]",
+    "explanation": "This structure is defined but never referenced or applied anywhere, meaning it has no actual effect.",
+    "fix_steps": [
+      "Confirm the structure is genuinely unused, not planned for future use",
+      "Remove the unused configuration block",
+      "Re-run Batfish's unusedStructures check to confirm it's cleared"
+    ],
+    "confidence": "Verified"
+  },
+  {
+    "finding_id": "BF-UNUSED-SIM-SW2-OUTSIDE-IN",
+    "source": "batfish",
+    "device": "SIM-SW2",
+    "issue": "Unused configuration structure: extended ipv4 access-list 'OUTSIDE-IN'",
+    "severity": "Low",
+    "evidence": "Structure_Type=extended ipv4 access-list, Structure_Name=OUTSIDE-IN, configs/SIM-SW2.cfg:[29, 30, 31]",
+    "explanation": "This structure is defined but never referenced or applied anywhere, meaning it has no actual effect.",
+    "fix_steps": [
+      "Confirm the structure is genuinely unused, not planned for future use",
+      "Remove the unused configuration block",
+      "Re-run Batfish's unusedStructures check to confirm it's cleared"
+    ],
+    "confidence": "Verified"
+  }
+]

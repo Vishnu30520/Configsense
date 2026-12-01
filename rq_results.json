@@ -1,0 +1,153 @@
+{
+  "RQ1": {
+    "status": "ok",
+    "cases": 6,
+    "TP": 5,
+    "FP": 0,
+    "TN": 1,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rows": [
+      {
+        "device": "SIM-SW1",
+        "expected_issue": "Insecure management protocol (Telnet) enabled",
+        "detected": true,
+        "result": "True Positive"
+      },
+      {
+        "device": "SIM-SW1",
+        "expected_issue": "Overly permissive access rule (any-any)",
+        "detected": true,
+        "result": "True Positive"
+      },
+      {
+        "device": "SIM-SW2",
+        "expected_issue": "Insecure management protocol (Telnet) enabled",
+        "detected": false,
+        "result": "True Negative"
+      },
+      {
+        "device": "clab-lab1-sw1 <-> clab-lab1-sw2",
+        "expected_issue": "VLAN mismatch across trunk link",
+        "detected": true,
+        "result": "True Positive"
+      },
+      {
+        "device": "SIM-SW1",
+        "expected_issue": "Unused configuration structure",
+        "detected": true,
+        "result": "True Positive"
+      },
+      {
+        "device": "SIM-SW2",
+        "expected_issue": "Unused configuration structure",
+        "detected": true,
+        "result": "True Positive"
+      }
+    ],
+    "answer": "Yes, on this lab. Against 6 hand-labeled cases the deterministic layers gave 5 true positives, 1 true negative, 0 false positives and 0 false negatives (precision 1.00, recall 1.00). This applies only to these seeded cases and rules, not to networks in general."
+  },
+  "RQ2": {
+    "status": "ok",
+    "tests": [
+      {
+        "result": "PASS",
+        "test": "1. Valid output is accepted"
+      },
+      {
+        "result": "PASS",
+        "test": "2. Invented finding ID is rejected"
+      },
+      {
+        "result": "PASS",
+        "test": "3. Missing required field is rejected"
+      },
+      {
+        "result": "PASS",
+        "test": "4. Malformed/non-JSON output is rejected"
+      },
+      {
+        "result": "PASS",
+        "test": "5. Info item restating severity is rejected"
+      },
+      {
+        "result": "PASS",
+        "test": "6. Empty findings list produces empty prepared list"
+      }
+    ],
+    "tests_passed": 6,
+    "audit": {
+      "available": true,
+      "findings_total": 21,
+      "ids_referenced": 21,
+      "coverage_pct": 100.0,
+      "invented_ids": [],
+      "invented_devices": [],
+      "duplicate_id_lists": [],
+      "wording_flags_for_human_review": []
+    },
+    "answer": "Yes, with a human read still required. 6/6 local validation tests passed, and the audit of the real AI output found no invented finding IDs, no invented devices and no duplicate IDs. The validator checks structure; it cannot judge free-text wording.",
+    "pass": true
+  },
+  "RQ3": {
+    "status": "ok",
+    "test_records": 6554,
+    "denied_share_pct": 5.8,
+    "roc_auc": 0.861,
+    "auc_ci95": [
+      0.839,
+      0.881
+    ],
+    "always_approve_accuracy": 0.942,
+    "model_accuracy": 0.94,
+    "confusion_matrix_denied_approved": [
+      [
+        178,
+        201
+      ],
+      [
+        189,
+        5986
+      ]
+    ],
+    "thresholds": [
+      {
+        "threshold": 0.3,
+        "flagged_as_denial": 247,
+        "denial_precision": 0.538,
+        "denial_recall": 0.351,
+        "denial_f1": 0.425
+      },
+      {
+        "threshold": 0.4,
+        "flagged_as_denial": 300,
+        "denial_precision": 0.503,
+        "denial_recall": 0.398,
+        "denial_f1": 0.445
+      },
+      {
+        "threshold": 0.5,
+        "flagged_as_denial": 367,
+        "denial_precision": 0.485,
+        "denial_recall": 0.47,
+        "denial_f1": 0.477
+      },
+      {
+        "threshold": 0.6,
+        "flagged_as_denial": 465,
+        "denial_precision": 0.437,
+        "denial_recall": 0.536,
+        "denial_f1": 0.481
+      },
+      {
+        "threshold": 0.7,
+        "flagged_as_denial": 598,
+        "denial_precision": 0.375,
+        "denial_recall": 0.591,
+        "denial_f1": 0.459
+      }
+    ],
+    "answer": "Yes, as an advisory signal. ROC-AUC is 0.861 (95% bootstrap CI 0.839 to 0.881; 0.5 would be random), so the model ranks denied-style requests well above approved ones. At the 0.5 cutoff, denial precision/recall are 0.485/0.47, so many flags are wrong and many denials are missed. The threshold table shows the tradeoff. Because accuracy alone would be 94% for a model that always approves, these flags are for human review, not automatic denial."
+  }
+}

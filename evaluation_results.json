@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "device": "SIM-SW1",
+      "expected_issue": "Insecure management protocol (Telnet) enabled",
+      "detected": true,
+      "result": "True Positive"
+    },
+    {
+      "device": "SIM-SW1",
+      "expected_issue": "Overly permissive access rule (any-any)",
+      "detected": true,
+      "result": "True Positive"
+    },
+    {
+      "device": "SIM-SW2",
+      "expected_issue": "Insecure management protocol (Telnet) enabled",
+      "detected": false,
+      "result": "True Negative"
+    },
+    {
+      "device": "clab-lab1-sw1 <-> clab-lab1-sw2",
+      "expected_issue": "VLAN mismatch across trunk link",
+      "detected": true,
+      "result": "True Positive"
+    },
+    {
+      "device": "SIM-SW1",
+      "expected_issue": "Unused configuration structure",
+      "detected": true,
+      "result": "True Positive"
+    },
+    {
+      "device": "SIM-SW2",
+      "expected_issue": "Unused configuration structure",
+      "detected": true,
+      "result": "True Positive"
+    }
+  ],
+  "tp": 5,
+  "fp": 0,
+  "tn": 1,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0
+}
