@@ -1,0 +1,7 @@
+{
+  "device": "clab-lab1-r2",
+  "device_type": "router",
+  "collected_at": "2026-12-01T04:19:28.249730+00:00",
+  "raw_running_config": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname r2\ndomainname localdomain\nno ipv6 forwarding\n!\nend\n",
+  "raw_interfaces": "Interface       Status  VRF             Addresses\n---------       ------  ---             ---------\neth0            up      default         172.20.20.4/24\n                                        + 3fff:172:20:20::4/64\nlo              up      default         \n\n"
+}

@@ -1,0 +1,6 @@
+{
+  "device": "SIM-SW1",
+  "device_type": "sample_config",
+  "collected_at": "2026-09-19T05:27:36.925872+00:00",
+  "raw_running_config": "Building configuration...\n\nCurrent configuration : 4218 bytes\n!\nversion 16.12\nhostname SIM-SW1\n!\nenable password 7 XXXXXXXXXXXXXXXX\nusername admin password 7 XXXXXXXXXXXXXXXX\n!\nsnmp-server community public RO\nsnmp-server community private RW\n!\nvlan 10\n name USERS\nvlan 20\n name VOICE\nvlan 30\n name SERVERS\n!\ninterface GigabitEthernet1/0/1\n description Uplink-to-SIM-SW2\n switchport trunk allowed vlan 10,20,30\n switchport mode trunk\n!\ninterface GigabitEthernet1/0/2\n description Access-Port-Floor1\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n!\nip access-list extended OUTSIDE-IN\n permit ip any any\n!\nline vty 0 4\n transport input telnet ssh\n login local\n!\nline con 0\n login local\n!\nspanning-tree mode rapid-pvst\nspanning-tree vlan 1-30 priority 4096\n!\nend\n"
+}

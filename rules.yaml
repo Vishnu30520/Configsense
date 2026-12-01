@@ -1,0 +1,83 @@
+rules:
+  - id: R001
+    name: "Insecure management protocol (Telnet) enabled"
+    severity: High
+    match_any: ["transport input telnet", "transport input all"]
+    explanation: "Telnet sends credentials and session data in plaintext, exposing them to anyone who can observe the network traffic."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "line vty 0 4"
+      - "transport input ssh"
+      - "no transport input telnet"
+      - "write memory"
+
+  - id: R002
+    name: "Overly permissive access rule (any-any)"
+    severity: High
+    match_any: ["permit ip any any", "permit any any"]
+    explanation: "This rule allows all traffic regardless of source or destination, defeating the purpose of having a filter in place."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "identify the access-list containing this rule (show access-lists)"
+      - "replace 'any any' with the specific required source and destination"
+      - "write memory"
+
+  - id: R003
+    name: "No logging destination configured"
+    severity: Medium
+    match_none: ["logging host", "logging server"]
+    explanation: "Without a configured logging destination, security and operational events are not being centrally captured, making incident investigation difficult."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "logging host <your-syslog-server-ip>"
+      - "write memory"
+
+  - id: R004
+    name: "No NTP source configured"
+    severity: Medium
+    match_none: ["ntp server"]
+    explanation: "Without NTP, device clocks can drift, causing log timestamps to be unreliable and making correlation across devices difficult during an investigation."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "ntp server <your-ntp-server-ip>"
+      - "write memory"
+
+  - id: R005
+    name: "Default hostname not changed"
+    severity: Low
+    match_any: ["hostname r1", "hostname r2", "hostname router", "hostname switch"]
+    explanation: "A default or generic hostname makes it harder to identify devices during an audit or incident response, especially at scale."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "hostname <meaningful-device-name>"
+      - "write memory"
+
+  - id: R006
+    name: "Weak or default SNMP community string"
+    severity: High
+    match_any: ["snmp-server community public", "snmp-server community private"]
+    explanation: "'public' and 'private' are the industry-default SNMP community strings and are the first values any attacker or scanner will try. Using them is equivalent to leaving SNMP unauthenticated."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "no snmp-server community public"
+      - "no snmp-server community private"
+      - "snmp-server community <a-long-random-string> RO"
+      - "write memory"
+
+  - id: R007
+    name: "No centralized authentication (AAA) configured"
+    severity: Medium
+    match_none: ["aaa new-model"]
+    explanation: "Without AAA, authentication relies solely on local accounts configured per-device, making centralized access control, auditing, and account revocation difficult across many devices."
+    fix_steps:
+      - "ssh into {device}"
+      - "configure terminal"
+      - "aaa new-model"
+      - "configure a RADIUS or TACACS+ server and associated aaa authentication login method"
+      - "write memory"
